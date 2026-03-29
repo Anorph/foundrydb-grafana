@@ -1,0 +1,24 @@
+# Grafana datasource provisioning file.
+# Place this at grafana/provisioning/datasources/foundrydb.yaml
+# Grafana will automatically create the Prometheus datasource on startup.
+#
+# See: https://grafana.com/docs/grafana/latest/administration/provisioning/#datasources
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    access: proxy
+    # Update the URL to point to your Prometheus instance.
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+    jsonData:
+      httpMethod: POST
+      # Increase timeout if you have many FoundryDB services being scraped.
+      timeoutSeconds: 60
+      # Grafana will query Prometheus at this interval minimum.
+      # Set to match your Prometheus scrape interval.
+      scrapeInterval: 15s

@@ -1,0 +1,86 @@
+scrape_configs:
+  # Scrape a single FoundryDB service by UUID.
+  # Replace SERVICE_UUID with your actual service ID from the FoundryDB dashboard.
+  - job_name: 'foundrydb-single-service'
+    scheme: https
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['api.foundrydb.com']
+        labels:
+          environment: 'production'
+
+  # Scrape multiple FoundryDB services.
+  # Add one entry per service you want to monitor.
+  - job_name: 'foundrydb-postgres-prod'
+    scheme: https
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/POSTGRES_SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['api.foundrydb.com']
+        labels:
+          environment: 'production'
+          database_type: 'postgresql'
+
+  - job_name: 'foundrydb-mysql-prod'
+    scheme: https
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/MYSQL_SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['api.foundrydb.com']
+        labels:
+          environment: 'production'
+          database_type: 'mysql'
+
+  - job_name: 'foundrydb-mongodb-prod'
+    scheme: https
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/MONGODB_SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['api.foundrydb.com']
+        labels:
+          environment: 'production'
+          database_type: 'mongodb'
+
+  - job_name: 'foundrydb-valkey-prod'
+    scheme: https
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/VALKEY_SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['api.foundrydb.com']
+        labels:
+          environment: 'production'
+          database_type: 'valkey'
+
+  - job_name: 'foundrydb-kafka-prod'
+    scheme: https
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/KAFKA_SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['api.foundrydb.com']
+        labels:
+          environment: 'production'
+          database_type: 'kafka'
+
+  # Self-hosted FoundryDB (HTTP, no TLS).
+  # Use this if you run your own FoundryDB controller locally.
+  - job_name: 'foundrydb-local'
+    scheme: http
+    basic_auth:
+      username: admin
+      password: admin
+    metrics_path: '/managed-services/SERVICE_UUID/metrics/prometheus'
+    static_configs:
+      - targets: ['localhost:10090']
